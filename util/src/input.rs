@@ -9,11 +9,11 @@ use std::{
 pub struct Input(Mmap, std::time::Instant, bool);
 
 impl Input {
-    pub fn lines(&self) -> Lines {
+    pub fn lines(&self) -> Lines<'_> {
         Lines(self.bytes())
     }
 
-    pub fn paragraphs(&self) -> Paragraphs {
+    pub fn paragraphs(&self) -> Paragraphs<'_> {
         Paragraphs(self.bytes())
     }
 

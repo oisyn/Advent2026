@@ -1,6 +1,6 @@
-# Advent of Code 2024
+# Advent of Code 2026
 
-This repo contains solutions implemented by Sylvester Hesp (@oisyn) in Rust for all days of [Advent of Code 2024](https://adventofcode.com/2024).
+This repo contains solutions implemented by Sylvester Hesp (@oisyn) in Rust for all days of [Advent of Code 2026](https://adventofcode.com/2026).
 
 ## Usage
 

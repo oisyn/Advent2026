@@ -1,47 +1,23 @@
 [workspace.package]
 version = "0.1.0"
 authors = ["Sylvester Hesp <github@oisyn.nl>"]
-edition = "2021"
+edition = "2024"
 license = "MIT"
-repository = "https://github.com/oisyn/Advent2024"
+repository = "https://github.com/oisyn/Advent2026"
 
 [workspace]
-resolver = "2"
+resolver = "3"
 members = [
     "day1",
-    "day2",
-    "day3",
-    "day4",
-    "day5",
-    "day6",
-    "day7",
-    "day8",
-    "day9",
-    "day10",
-    "day11",
-    "day12",
-    "day13",
-    "day14",
-    "day15",
-    "day16",
-    "day17",
-    "day18",
-    "day19",
-    "day20",
-    "day21",
-    "day22",
-    "day23",
-    "day24",
-    "day25",
     "util",
     "util/util-macros",
 ]
 
 [workspace.dependencies]
 anyhow = "1.0.75"
-bitvec = "*"
-tinyvec = "1.8.0"
+#bitvec = "*"
+#tinyvec = "1.8.0"
 memmap = "0.7.0"
-itertools = "*"
+#itertools = "*"
 util = { version = "0.1.0", path = "util" }
 util-macros = { version = "0.1.0", path = "util/util-macros" }

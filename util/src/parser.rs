@@ -13,6 +13,10 @@ impl<'a> Parser<'a> {
         self.buf.len()
     }
 
+    pub fn is_empty(&self) -> bool {
+        self.buf.is_empty()
+    }
+
     pub fn at_end(&self) -> bool {
         self.buf.is_empty()
     }
@@ -69,8 +73,8 @@ impl<'a> Parser<'a> {
 
     pub fn take_while(&mut self, mut f: impl FnMut(u8) -> bool) -> &'a str {
         let len = 'len: {
-            for i in 0..self.buf.len() {
-                if !f(self.buf[i]) {
+            for (i, &byte) in self.buf.iter().enumerate() {
+                if !f(byte) {
                     break 'len i;
                 }
             }
@@ -80,7 +84,7 @@ impl<'a> Parser<'a> {
     }
 
     pub fn peek_remainder(&mut self) -> &'a str {
-        to_str(&self.buf)
+        to_str(self.buf)
     }
 
     pub fn remainder(&mut self) -> &'a str {

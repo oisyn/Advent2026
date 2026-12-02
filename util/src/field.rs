@@ -13,7 +13,7 @@ pub trait Field {
     fn data(&self) -> &[Self::Item];
 
     fn offset<I: PrimitiveInt + ToPrimitive<usize>>(&self, x: I, y: I) -> usize {
-        y.to() as usize * self.stride() + x.to()
+        y.to() * self.stride() + x.to()
     }
 
     fn tuple_from_offset<I: FromPrimitive<usize>>(&self, o: usize) -> (I, I) {
@@ -66,7 +66,7 @@ pub trait Field {
         &self.data()[o..o + self.width()]
     }
 
-    fn col(&self, index: usize) -> FieldColumn<Self::Item> {
+    fn col(&self, index: usize) -> FieldColumn<'_, Self::Item> {
         FieldColumn {
             data: &self.data()[index..],
             stride: self.stride(),
@@ -74,7 +74,7 @@ pub trait Field {
         }
     }
 
-    fn rows(&self) -> FieldRows<Self::Item> {
+    fn rows(&self) -> FieldRows<'_, Self::Item> {
         FieldRows(FieldView::new(
             self.data(),
             self.width(),
@@ -83,7 +83,7 @@ pub trait Field {
         ))
     }
 
-    fn cols(&self) -> FieldCols<Self::Item> {
+    fn cols(&self) -> FieldCols<'_, Self::Item> {
         FieldCols(FieldView::new(
             self.data(),
             self.width(),
@@ -229,7 +229,7 @@ impl<'a, T> FieldMutView<'a, T> {
     {
         if self._owned.is_some() {
             // SAFETY: Since this is an owning FieldMutView, we know that the named lifetime 'a is actually just 'static
-            unsafe { std::mem::transmute(self) }
+            unsafe { std::mem::transmute::<FieldMutView<'_, T>, FieldMutView<'_, T>>(self) }
         } else {
             FieldMutView::create_from_clone(self.data(), self.width, self.stride, self.height)
         }
@@ -311,7 +311,7 @@ impl<'a, T> Field for FieldMutView<'a, T> {
         self.stride
     }
 
-    fn data<'s>(&'s self) -> &'s [T] {
+    fn data(&self) -> &[T] {
         unsafe { std::slice::from_raw_parts(self.data_ptr, self.len) }
     }
 }
@@ -527,6 +527,10 @@ impl<'a, T> FieldColumn<'a, T> {
     pub fn len(&self) -> usize {
         self.height
     }
+
+    pub fn is_empty(&self) -> bool {
+        self.height == 0
+    }
 }
 
 impl<'a, T> Clone for FieldColumn<'a, T> {
@@ -554,7 +558,7 @@ impl<'a, T> IntoIterator for FieldColumn<'a, T> {
 
 impl<'a, T: PartialEq> PartialEq for FieldColumn<'a, T> {
     fn eq(&self, other: &Self) -> bool {
-        self.clone().into_iter().eq(other.clone().into_iter())
+        self.clone().into_iter().eq(other.clone())
     }
 }
 
@@ -564,18 +568,18 @@ impl<'a, T: PartialOrd> PartialOrd for FieldColumn<'a, T> {
     fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
         self.clone()
             .into_iter()
-            .partial_cmp(other.clone().into_iter())
+            .partial_cmp(other.clone())
     }
 }
 
 impl<'a, T: Ord> Ord for FieldColumn<'a, T> {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-        self.clone().into_iter().cmp(other.clone().into_iter())
+        self.clone().into_iter().cmp(other.clone())
     }
 }
 
 impl<'a, T: std::fmt::Debug> std::fmt::Debug for FieldColumn<'a, T> {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.debug_list().entries(self.clone().into_iter()).finish()
+        f.debug_list().entries(self.clone()).finish()
     }
 }
