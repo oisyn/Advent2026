@@ -9,6 +9,7 @@ repository = "https://github.com/oisyn/Advent2026"
 resolver = "3"
 members = [
     "day1",
+    "day11",
     "util",
     "util/util-macros",
 ]
