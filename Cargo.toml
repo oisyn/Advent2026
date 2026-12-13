@@ -4,6 +4,7 @@ members = [
     "day11",
     "day12",
     "day2",
+    "day3",
     "util",
     "util/util-macros",
 ]
