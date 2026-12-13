@@ -1,24 +1,27 @@
-[workspace.package]
-version = "0.1.0"
-authors = ["Sylvester Hesp <github@oisyn.nl>"]
-edition = "2024"
-license = "MIT"
-repository = "https://github.com/oisyn/Advent2026"
-
 [workspace]
-resolver = "3"
 members = [
     "day1",
     "day11",
     "util",
     "util/util-macros",
 ]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+authors = ["Sylvester Hesp <github@oisyn.nl>"]
+license = "MIT"
+repository = "https://github.com/oisyn/Advent2026"
+edition = "2024"
 
 [workspace.dependencies]
 anyhow = "1.0.75"
-#bitvec = "*"
-#tinyvec = "1.8.0"
 memmap = "0.7.0"
-#itertools = "*"
-util = { version = "0.1.0", path = "util" }
-util-macros = { version = "0.1.0", path = "util/util-macros" }
+
+[workspace.dependencies.util]
+version = "0.1.0"
+path = "util"
+
+[workspace.dependencies.util-macros]
+version = "0.1.0"
+path = "util/util-macros"

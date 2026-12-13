@@ -15,3 +15,16 @@ The implementations are arranged as stand alone crates for each day. They use th
 Examples and (my personal) puzzle inputs are located in `<day>/data`.
 
 `/extra` is ignored by git, it is intended as a folder for alternative inputs.
+
+## Creating a day
+
+Install [cargo-generate](https://cargo-generate.github.io/cargo-generate/) and run
+the following from the workspace root, replacing `dayN` with the new day:
+
+```powershell
+cargo generate-day dayN
+```
+
+This creates the crate and adds it to the workspace. Implement `solve` in the
+generated `src/main.rs`, and empty `data/example.txt` and `data/input.txt`
+files.
