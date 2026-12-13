@@ -2,6 +2,7 @@
 members = [
     "day1",
     "day11",
+    "day12",
     "util",
     "util/util-macros",
 ]
@@ -17,6 +18,7 @@ edition = "2024"
 [workspace.dependencies]
 anyhow = "1.0.75"
 memmap = "0.7.0"
+itertools = "0.15.0"
 
 [workspace.dependencies.util]
 version = "0.1.0"

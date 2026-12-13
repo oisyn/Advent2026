@@ -16,7 +16,7 @@ pub trait ToCoord<T> {
 }
 
 impl<T> Coord<T> {
-    pub fn new(x: T, y: T) -> Self {
+    pub const fn new(x: T, y: T) -> Self {
         Self { x, y }
     }
 
@@ -209,4 +209,6 @@ macro_rules! impl_rhs_mul {
     };
 }
 
-impl_rhs_mul!(i8, i16, i32, i64, i128, isize, u8, u16, u32, u64, u128, usize, f32, f64);
+impl_rhs_mul!(
+    i8, i16, i32, i64, i128, isize, u8, u16, u32, u64, u128, usize, f32, f64
+);

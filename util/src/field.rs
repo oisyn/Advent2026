@@ -1,4 +1,4 @@
-use crate::{coord, Coord, FromPrimitive, Input, PrimitiveInt, ToPrimitive};
+use crate::{Coord, FromPrimitive, Input, PrimitiveInt, ToPrimitive, coord, is_nl};
 use std::{
     iter::StepBy,
     marker::PhantomData,
@@ -134,6 +134,25 @@ impl<'a, T> FieldView<'a, T> {
         T: Clone,
     {
         FieldMutView::create_from_clone(self.data, self.width, self.stride, self.height)
+    }
+}
+
+impl<'a> FieldView<'a, u8> {
+    pub fn from_ascii(ascii: &'a [u8]) -> Option<Self> {
+        let Some(p) = ascii.iter().position(|&c| is_nl(c)) else {
+            return None;
+        };
+
+        let nl_size = if p + 1 < ascii.len() && ascii[p] == b'\r' && ascii[p + 1] == b'\n' {
+            2
+        } else {
+            1
+        };
+
+        let width = p;
+        let stride = p + nl_size;
+        let height = ascii.len().div_ceil(stride);
+        Some(Self::new(ascii, width, stride, height))
     }
 }
 
@@ -566,9 +585,7 @@ impl<'a, T: Eq> Eq for FieldColumn<'a, T> {}
 
 impl<'a, T: PartialOrd> PartialOrd for FieldColumn<'a, T> {
     fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        self.clone()
-            .into_iter()
-            .partial_cmp(other.clone())
+        self.clone().into_iter().partial_cmp(other.clone())
     }
 }
 
