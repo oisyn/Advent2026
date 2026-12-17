@@ -28,6 +28,14 @@ pub trait Decrement: Copy {
     fn get_dec(self) -> Self;
 }
 
+pub trait Zero {
+    fn zero() -> Self;
+}
+
+pub trait One {
+    fn one() -> Self;
+}
+
 macro_rules! impl_increments {
     ($($t:ty),+) => {
         $(
@@ -64,7 +72,9 @@ macro_rules! impl_increments {
     };
 }
 
-impl_increments!(i8, i16, i32, i64, i128, isize, u8, u16, u32, u64, u128, usize, f32, f64);
+impl_increments!(
+    i8, i16, i32, i64, i128, isize, u8, u16, u32, u64, u128, usize, f32, f64
+);
 
 macro_rules! impl_to_primitive {
     ($t:ty => $($u:ty),+) => {
@@ -82,6 +92,18 @@ macro_rules! impl_primitive {
         $(
             impl Primitive for $t {}
             impl_to_primitive!($t => i8, i16, i32, i64, i128, isize, u8, u16, u32, u64, u128, usize, f32, f64);
+
+            impl Zero for $t {
+                fn zero() -> Self {
+                    0 as $t
+                }
+            }
+
+            impl One for $t {
+                fn one() -> Self {
+                    1 as $t
+                }
+            }
         )+
     };
 }
@@ -102,6 +124,10 @@ macro_rules! impl_primitive_float {
     };
 }
 
-impl_primitive!(i8, i16, i32, i64, i128, isize, u8, u16, u32, u64, u128, usize, f32, f64);
-impl_primitive_int!(i8, i16, i32, i64, i128, isize, u8, u16, u32, u64, u128, usize);
+impl_primitive!(
+    i8, i16, i32, i64, i128, isize, u8, u16, u32, u64, u128, usize, f32, f64
+);
+impl_primitive_int!(
+    i8, i16, i32, i64, i128, isize, u8, u16, u32, u64, u128, usize
+);
 impl_primitive_float!(f32, f64);

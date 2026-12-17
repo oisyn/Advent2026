@@ -66,10 +66,25 @@ dependencies = [
 ]
 
 [[package]]
+name = "day6"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "inplace_containers",
+ "util",
+]
+
+[[package]]
 name = "either"
 version = "1.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0e9c71c2167ca323c882b99918929403426e2373ea17242ff5653e0d5e1058be"
+
+[[package]]
+name = "inplace_containers"
+version = "0.4.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3f25c435ad57b4be1e8e51f52f44303b560019bc2cbf98e40a10870bc7524f2a"
 
 [[package]]
 name = "itertools"
