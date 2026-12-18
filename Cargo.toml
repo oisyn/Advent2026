@@ -9,6 +9,7 @@ members = [
     "day5",
     "day6",
     "day7",
+    "day8",
     "util",
     "util/util-macros",
 ]
@@ -22,7 +23,7 @@ repository = "https://github.com/oisyn/Advent2026"
 edition = "2024"
 
 [workspace.dependencies]
-anyhow = "1.0.75"
+anyhow = "*"
 inplace_containers = "0.4"
 itertools = "0.15.0"
 memmap = "0.7.0"

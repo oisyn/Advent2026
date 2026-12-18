@@ -26,6 +26,31 @@ impl<'a> Parser<'a> {
         self
     }
 
+    pub fn skip_while(&mut self, mut f: impl FnMut(u8) -> bool) -> &mut Self {
+        let len = 'len: {
+            for (i, &byte) in self.buf.iter().enumerate() {
+                if !f(byte) {
+                    break 'len i;
+                }
+            }
+            self.buf.len()
+        };
+        self.skip(len)
+    }
+
+    pub fn next_line(&mut self) -> &mut Self {
+        let Some(pos) = self.buf.iter().position(|&c| is_nl(c)) else {
+            self.skip(self.buf.len());
+            return self;
+        };
+        if self.buf[pos] == b'\r' && pos + 1 < self.buf.len() && self.buf[pos + 1] == b'\n' {
+            self.skip(pos + 2);
+        } else {
+            self.skip(pos + 1);
+        }
+        self
+    }
+
     pub fn expect(&mut self, s: &str) -> &mut Self {
         #[cfg(feature = "validation")]
         {

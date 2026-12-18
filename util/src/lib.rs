@@ -1,4 +1,6 @@
 mod parser;
+use std::fmt::Display;
+
 pub use parser::*;
 
 mod input;
@@ -49,6 +51,31 @@ where
 
     fn result(self) -> Result<(Self::Part1, Self::Part2), Self::Error> {
         Ok(self)
+    }
+}
+
+#[derive(Debug)]
+pub struct OptionNoneError;
+
+impl Display for OptionNoneError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("Option was None")
+    }
+}
+
+impl std::error::Error for OptionNoneError {}
+
+impl<T, U> AocResult for Option<(T, U)>
+where
+    T: std::fmt::Display,
+    U: std::fmt::Display,
+{
+    type Part1 = T;
+    type Part2 = U;
+    type Error = OptionNoneError;
+
+    fn result(self) -> Result<(Self::Part1, Self::Part2), Self::Error> {
+        self.ok_or(OptionNoneError)
     }
 }
 
@@ -103,7 +130,9 @@ mod helper {
         };
     }
 
-    impl_div_euclid!(u8, i8, u16, i16, u32, i32, u64, i64, u128, i128, usize, isize, f32, f64);
+    impl_div_euclid!(
+        u8, i8, u16, i16, u32, i32, u64, i64, u128, i128, usize, isize, f32, f64
+    );
 }
 
 pub fn extended_euclidian<T>(mut a: T, mut b: T) -> (T, T, T)
@@ -129,4 +158,24 @@ where
     }
 
     (a, os, ot)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::AocResult;
+
+    #[test]
+    fn option_result_preserves_values() {
+        assert_eq!(Some((1, "two")).result().unwrap(), (1, "two"));
+    }
+
+    #[test]
+    fn option_result_none_is_an_error() {
+        fn require_error<E: std::error::Error + Send + Sync>(error: E) -> E {
+            error
+        }
+
+        let error = require_error(None::<(i32, i32)>.result().unwrap_err());
+        assert_eq!(error.to_string(), "Option was None");
+    }
 }
