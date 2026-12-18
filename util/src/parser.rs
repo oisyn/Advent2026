@@ -173,19 +173,23 @@ macro_rules! impl_sint_parser {
     ($t:ty) => {
         impl FromParser<'_> for $t {
             fn parse_from(parser: &mut Parser) -> Option<Self> {
-                let neg = parser.peek_char()? == b'-';
-                if neg {
-                    parser.skip(1);
-                }
+                let c = parser.peek_char()?;
+                let neg = match c {
+                    b'-' => {
+                        parser.skip(1);
+                        true
+                    }
+                    b'+' => {
+                        parser.skip(1);
+                        false
+                    }
+                    _ => false,
+                };
                 let n = parser
                     .take_while(|c| c.is_ascii_digit())
                     .parse::<$t>()
                     .ok()?;
-                if neg {
-                    Some(-n)
-                } else {
-                    Some(n)
-                }
+                if neg { Some(-n) } else { Some(n) }
             }
         }
     };
